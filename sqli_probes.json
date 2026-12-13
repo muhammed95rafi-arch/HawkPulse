@@ -1,0 +1,18 @@
+[
+  {
+    "payload": "'",
+    "error_signatures": ["sql syntax", "mysql_fetch", "unclosed quotation mark", "odbc drivers error"]
+  },
+  {
+    "payload": "' OR '1'='1",
+    "error_signatures": ["sql syntax", "warning: mysql", "pg_query", "sqlite3.operationalerror"]
+  },
+  {
+    "payload": "1' AND 1=CONVERT(int, @@version)--",
+    "error_signatures": ["conversion failed", "sql server", "syntax error converting"]
+  },
+  {
+    "payload": "\" OR \"\"=\"",
+    "error_signatures": ["sql syntax", "mysql_fetch", "unclosed quotation mark"]
+  }
+]

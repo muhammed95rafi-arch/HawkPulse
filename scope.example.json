@@ -1,0 +1,42 @@
+{
+  "engagement_name": "example-engagement",
+  "platform": "bugcrowd",
+  "program_url": "https://bugcrowd.com/engagements/example-program",
+  "in_scope": [
+    {
+      "host": "staging.example.com",
+      "type": "domain",
+      "notes": "primary web app"
+    },
+    {
+      "host": "staging-api.example.com",
+      "type": "domain",
+      "notes": "REST API"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "host": "app.example.com",
+      "type": "domain",
+      "notes": "production - never touch"
+    },
+    {
+      "host": "api.example.com",
+      "type": "domain",
+      "notes": "production - never touch"
+    }
+  ],
+  "rules_of_engagement": {
+    "allow_subdomain_enumeration": true,
+    "allow_active_scanning": true,
+    "allow_directory_bruteforce": true,
+    "allow_authenticated_testing": false,
+    "max_requests_per_second": 5,
+    "testing_window": "24/7",
+    "prohibited_techniques": [
+      "denial_of_service",
+      "social_engineering",
+      "physical_testing"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+# HawkPulse settings
+# Copy to settings.yaml and adjust. Do not commit settings.yaml if it
+# contains program-specific details you don't want public.
+
+engagement:
+  name: "example-engagement"
+  platform: "bugcrowd"          # bugcrowd | hackerone | private
+  scope_file: "config/scope.json"
+
+rate_limit:
+  requests_per_second: 5
+  burst: 10
+  per_host: true
+
+recon:
+  subdomain_wordlist: "data/wordlists/common_subdomains.txt"
+  dns_resolvers:
+    - "1.1.1.1"
+    - "8.8.8.8"
+  max_concurrent_resolutions: 20
+  http_timeout_seconds: 10
+
+web_audit:
+  sensitive_paths_file: "data/payloads/sensitive_paths.txt"
+  sqli_probes_file: "data/payloads/sqli_probes.json"
+  xss_contexts_file: "data/payloads/xss_contexts.json"
+  max_crawl_depth: 3
+  follow_redirects_in_scope_only: true
+
+llm_audit:
+  enabled: false
+  probes_file: "data/payloads/llm_injection_probes.json"
+
+soc_telemetry:
+  enabled: true
+  log_dir: "outputs/telemetry"
+  log_level: "INFO"
+
+reporting:
+  output_dir: "outputs/reports"
+  format: "markdown"            # markdown | json | html
+
+integrations:
+  llm_client:
+    provider: "anthropic"
+    model: "claude-sonnet-4-6"
+    use_for: ["triage_summary", "false_positive_review"]

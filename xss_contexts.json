@@ -1,0 +1,14 @@
+[
+  {
+    "context": "html_body",
+    "payload": "<hawkpulse-xss-probe>"
+  },
+  {
+    "context": "attribute",
+    "payload": "\"><hawkpulse-xss-probe>"
+  },
+  {
+    "context": "script_block",
+    "payload": "</script><hawkpulse-xss-probe>"
+  }
+]

@@ -1,0 +1,5 @@
+# Custom API & config paths
+/.env.production
+/actuator/env
+/api/v1/swagger.json
+/server-status
