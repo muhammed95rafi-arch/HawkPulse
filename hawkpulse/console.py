@@ -23,6 +23,8 @@ from pathlib import Path
 import threading
 from typing import Any
 
+from hawkpulse.banner import print_banner
+
 
 def load_module_flexible(module_names: list[str]) -> Any:
     """Loads a module even if saved with _v2 suffix or in a subfolder."""
@@ -125,16 +127,22 @@ def ensure_scope_file(base_dir: Path) -> Path:
 
 
 async def run_choice() -> None:
+    print_banner()
     base_dir = Path(__file__).resolve().parent
     report_dir = base_dir / "outputs" / "reports"
     scope_file = ensure_scope_file(base_dir)
 
-    scope_mod = load_module_flexible(["hawkpulse.core.scope", "scope_v2", "scope"])
-    recon_mod = load_module_flexible(["hawkpulse.modules.recon", "recon_v2", "recon"])
-    web_mod = load_module_flexible(["hawkpulse.modules.web_audit", "web_audit_v2", "web_audit"])
-    llm_mod = load_module_flexible(["hawkpulse.modules.llm_audit", "llm_audit_v2", "llm_audit"])
-    soc_mod = load_module_flexible(["hawkpulse.modules.soc_telemetry", "soc_telemetry_v2", "soc_telemetry"])
-    triage_mod = load_module_flexible(["hawkpulse.modules.triage_report", "triage_report_v2", "triage_report"])
+    # console.py calls these modules using the _v2 class signatures
+    # (ScopeConfig.from_file, ReconOrchestrator, WebAuditEngine(scope=...), etc.),
+    # so the _v2 module must be tried first. Falling through to the v1 module
+    # names is kept only so this still imports something if _v2 files are
+    # ever removed from the project — it will not behave correctly against v1.
+    scope_mod = load_module_flexible(["hawkpulse.core.scope_v2", "scope_v2", "hawkpulse.core.scope", "scope"])
+    recon_mod = load_module_flexible(["hawkpulse.modules.recon_v2", "recon_v2", "hawkpulse.modules.recon", "recon"])
+    web_mod = load_module_flexible(["hawkpulse.modules.web_audit_v2", "web_audit_v2", "hawkpulse.modules.web_audit", "web_audit"])
+    llm_mod = load_module_flexible(["hawkpulse.modules.llm_audit_v2", "llm_audit_v2", "hawkpulse.modules.llm_audit", "llm_audit"])
+    soc_mod = load_module_flexible(["hawkpulse.modules.soc_telemetry_v2", "soc_telemetry_v2", "hawkpulse.modules.soc_telemetry", "soc_telemetry"])
+    triage_mod = load_module_flexible(["hawkpulse.modules.triage_report_v2", "triage_report_v2", "hawkpulse.modules.triage_report", "triage_report"])
 
     scope = scope_mod.ScopeConfig.from_file(scope_file)
     reporter = triage_mod.TriageReportGenerator()
